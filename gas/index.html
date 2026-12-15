@@ -768,6 +768,280 @@
                 margin: 0 0 50px 0;
             }
         }
+
+        /* ==============================================================
+           HALAMAN UJIAN FULLSCREEN WIDE (ALA CBT PUSPENDIK)
+           ============================================================== */
+        body.exam-active {
+            display: block;
+            overflow: hidden;
+            background: #eef2f6;
+        }
+
+        #student-portal.exam-fullscreen-mode {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0;
+            border-radius: 0;
+            border: none;
+            box-shadow: none;
+            background: #eef2f6;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #student-portal.exam-fullscreen-mode > .header {
+            display: none !important;
+        }
+
+        #exam-section:not(.hidden) {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            text-align: left;
+        }
+
+        .exam-topbar {
+            background: linear-gradient(135deg, #1d5b96 0%, #2563eb 100%);
+            color: #ffffff;
+            min-height: 58px;
+            padding: 0.5rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .exam-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .exam-brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .exam-brand-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .exam-brand-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .exam-brand-mapel {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.85);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .exam-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .exam-calc-btn {
+            width: auto;
+            background: #10B981;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+        }
+
+        .exam-calc-btn:hover {
+            background: #059669;
+        }
+
+        .exam-timer-pill {
+            background: var(--primary);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.3s ease;
+        }
+
+        .exam-timer-label {
+            font-weight: 500;
+            font-size: 0.8rem;
+            opacity: 0.92;
+        }
+
+        .exam-student-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            max-width: 240px;
+        }
+
+        .exam-student-pill span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .exam-main-area {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            background: #eef2f6;
+        }
+
+        .exam-frame-card {
+            width: 100%;
+            max-width: 1200px;
+            height: 100%;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .exam-frame-card iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        .exam-footer-bar {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 0.55rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .exam-footer-note {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        .exam-finish-btn {
+            width: auto;
+            padding: 0.55rem 1.25rem;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .exam-topbar {
+                padding: 0.45rem 0.75rem;
+                gap: 8px;
+            }
+
+            .exam-brand-logo {
+                width: 30px;
+                height: 30px;
+            }
+
+            .exam-brand-title {
+                font-size: 0.85rem;
+            }
+
+            .exam-brand-mapel {
+                font-size: 0.72rem;
+            }
+
+            .exam-timer-label,
+            .exam-calc-btn span,
+            .exam-footer-note {
+                display: none;
+            }
+
+            .exam-student-pill {
+                max-width: 130px;
+                padding: 0.35rem 0.65rem;
+                font-size: 0.78rem;
+            }
+
+            .exam-timer-pill,
+            .exam-calc-btn {
+                padding: 0.35rem 0.7rem;
+                font-size: 0.8rem;
+            }
+
+            .exam-main-area {
+                padding: 0.35rem;
+            }
+
+            .exam-frame-card {
+                border-radius: 6px;
+            }
+
+            .exam-footer-bar {
+                padding: 0.45rem 0.75rem;
+                justify-content: center;
+            }
+
+            .exam-finish-btn {
+                width: 100%;
+                padding: 0.6rem 1rem;
+            }
+        }
     </style>
 </head>
 
@@ -1808,9 +2082,7 @@
     <div class="glass-container" id="student-portal">
         <div class="header">
             <a href="#" onclick="showAdminLogin(); return false;">
-                <img src="<?= typeof config !== " undefined" && config.app_logo ? config.app_logo
-                    : 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKjDC1R_H1g_bbG59unqtaA_5PxgjAugx_nAOdixuQSXwrS4jqLVewOV7BoHZoQhfpGVV2kWkNG10paY9TC2MGmCLrNFz0-_0AQT5_QJZUT4WAUWllLEVYzhSW3lgikc3EXcH2ZGoBMIHAVoVeFzf2pSsSFbjr0C8qVeUoLeQm55wtYCqxcfeVk-bHe7L2/w400-h400/Logo%20SMAPI%20Remaker%20Vertikal.png'
-                    ?>"
+                <img src="<?= typeof config !== 'undefined' && config.app_logo ? config.app_logo : 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKjDC1R_H1g_bbG59unqtaA_5PxgjAugx_nAOdixuQSXwrS4jqLVewOV7BoHZoQhfpGVV2kWkNG10paY9TC2MGmCLrNFz0-_0AQT5_QJZUT4WAUWllLEVYzhSW3lgikc3EXcH2ZGoBMIHAVoVeFzf2pSsSFbjr0C8qVeUoLeQm55wtYCqxcfeVk-bHe7L2/w400-h400/Logo%20SMAPI%20Remaker%20Vertikal.png' ?>"
                 alt="Logo"
                 style="width: 100px; height: auto; margin-bottom: 10px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
                 cursor:
@@ -1915,36 +2187,48 @@
         </div>
 
         <!-- Halaman Konfirmasi & Tombol Ujian -->
-        <div id="exam-section" class="hidden text-center" style="width: 100%;">
-            <div id="active-student-info"
-                style="background: #E0E7FF; color: var(--primary); padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; font-size: 1.1rem; text-align: left; display: flex; align-items: center; gap: 10px; border-left: 4px solid var(--primary);">
-                <i class="fa-solid fa-user-graduate" style="font-size: 1.2rem;"></i> <span>Peserta: <span
-                        id="display-student-name">...</span></span>
-            </div>
-            <div
-                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
-                <h2 style="margin: 0; font-size: 1.5rem;">Sesi Ujian Aktif</h2>
-                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center;">
-                    <button id="btn-show-kalkulator" class="hidden"
-                        onclick="document.getElementById('modal-kalkulator').classList.remove('hidden')"
-                        style="background: #10B981; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"><i
-                            class="fa-solid fa-calculator"></i> Kalkulator</button>
-                    <div id="countdown-timer"
-                        style="background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 8px; font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease;">
-                        <i class="fa-solid fa-clock"></i> <span id="timer-text">--:--:--</span>
+        <div id="exam-section" class="hidden" style="width: 100%;">
+            <header class="exam-topbar">
+                <div class="exam-brand">
+                    <img class="exam-brand-logo"
+                        src="<?= typeof config !== 'undefined' && config.app_logo ? config.app_logo : 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKjDC1R_H1g_bbG59unqtaA_5PxgjAugx_nAOdixuQSXwrS4jqLVewOV7BoHZoQhfpGVV2kWkNG10paY9TC2MGmCLrNFz0-_0AQT5_QJZUT4WAUWllLEVYzhSW3lgikc3EXcH2ZGoBMIHAVoVeFzf2pSsSFbjr0C8qVeUoLeQm55wtYCqxcfeVk-bHe7L2/w400-h400/Logo%20SMAPI%20Remaker%20Vertikal.png' ?>"
+                        alt="Logo Sekolah">
+                    <div class="exam-brand-text">
+                        <span class="exam-brand-title">
+                            <?= typeof config !== 'undefined' && config.app_title ? config.app_title : 'CBT Portal' ?>
+                        </span>
+                        <span class="exam-brand-mapel" id="display-exam-mapel">Sesi Ujian Aktif</span>
                     </div>
                 </div>
-            </div>
-            <p style="text-align: left;">Silakan kerjakan soal ujian di bawah ini. JANGAN direfresh.</p>
 
-            <div
-                style="position: relative; width: 100%; height: 70vh; margin-top: 1rem; border-radius: 8px; overflow: hidden; border: 1px solid #ccc; background: white;">
-                <iframe id="exam-iframe" src="" frameborder="0"
-                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">Memuat...</iframe>
-            </div>
+                <div class="exam-controls">
+                    <button id="btn-show-kalkulator" class="exam-calc-btn hidden" type="button"
+                        onclick="document.getElementById('modal-kalkulator').classList.remove('hidden')">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Kalkulator</span>
+                    </button>
+                    <div id="countdown-timer" class="exam-timer-pill">
+                        <i class="fa-solid fa-clock"></i>
+                        <span class="exam-timer-label">Sisa Waktu</span>
+                        <span id="timer-text">--:--:--</span>
+                    </div>
+                    <div id="active-student-info" class="exam-student-pill" title="Peserta Ujian">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span id="display-student-name">...</span>
+                    </div>
+                </div>
+            </header>
 
-            <button id="btn-finish-exam" class="btn-danger mt-3" style="margin-top: 1rem;">Saya Sudah Submit & Selesai
-                Ujian</button>
+            <main class="exam-main-area">
+                <div class="exam-frame-card">
+                    <iframe id="exam-iframe" src="" frameborder="0">Memuat...</iframe>
+                </div>
+            </main>
+
+            <footer class="exam-footer-bar">
+                <p class="exam-footer-note">Pastikan Anda sudah menekan tombol <strong>Kirim (Submit)</strong> pada soal di atas sebelum mengakhiri ujian. Jangan me-refresh halaman.</p>
+                <button id="btn-finish-exam" class="btn-danger exam-finish-btn">Saya Sudah Submit & Selesai Ujian</button>
+            </footer>
         </div>
 
         <!-- Halaman Selesai -->
@@ -2201,7 +2485,9 @@
         function showExamSection(res) {
             document.getElementById('login-section').classList.add('hidden');
             document.getElementById('finish-section').classList.add('hidden');
-            document.getElementById('exam-section').classList.remove('hidden');
+            var examSection = document.getElementById('exam-section');
+            examSection.classList.remove('hidden');
+            examSection.style.display = '';
 
             // Atur iframe src jika belum diatur
             var iframe = document.getElementById('exam-iframe');
@@ -2209,11 +2495,24 @@
                 iframe.src = res.formUrl;
             }
 
-            // Buat container melebar
-            var container = document.querySelector('#exam-section').closest('.glass-container');
+            // Aktifkan tampilan full screen wide dan sembunyikan header sekolah
+            document.body.classList.add('exam-active');
+            var container = examSection.closest('.glass-container');
             if (container) {
-                container.style.maxWidth = '1000px';
-                container.style.padding = '1rem';
+                container.classList.add('exam-fullscreen-mode');
+                container.style.maxWidth = '';
+                container.style.padding = '';
+            }
+
+            var finishBtn = document.getElementById('btn-finish-exam');
+            if (finishBtn) {
+                finishBtn.disabled = false;
+                finishBtn.innerText = 'Saya Sudah Submit & Selesai Ujian';
+            }
+
+            var mapelEl = document.getElementById('display-exam-mapel');
+            if (mapelEl) {
+                mapelEl.textContent = res.mapel || sessionStorage.getItem('exam_mapel') || 'Sesi Ujian Aktif';
             }
 
             if (res.loginTime && res.examDuration && res.warningTime) {
@@ -2357,9 +2656,11 @@
 
                         document.getElementById('finish-section').classList.remove('hidden');
 
-                        // Kembalikan ukuran container
+                        // Kembalikan ukuran container & mode normal
+                        document.body.classList.remove('exam-active');
                         var container = document.querySelector('#finish-section').closest('.glass-container');
                         if (container) {
+                            container.classList.remove('exam-fullscreen-mode');
                             container.style.maxWidth = '450px';
                             container.style.padding = '2.5rem';
                         }
@@ -2402,8 +2703,10 @@
                 document.getElementById('tokenUjian').value = '';
             }
 
+            document.body.classList.remove('exam-active');
             var container = document.querySelector('#login-section').closest('.glass-container');
             if (container) {
+                container.classList.remove('exam-fullscreen-mode');
                 container.style.maxWidth = '450px';
                 container.style.padding = '2.5rem';
             }
@@ -2703,7 +3006,7 @@
 
             if (inputPwd === unlockPassword) {
                 document.getElementById('cheat-overlay').classList.add('hidden');
-                document.getElementById('exam-section').style.display = 'block';
+                document.getElementById('exam-section').style.display = '';
                 document.getElementById('unlock-pwd').value = ''; // Kosongkan input
                 document.getElementById('unlock-error').classList.add('hidden'); // Sembunyikan error
 
@@ -3900,7 +4203,7 @@
 
     <!-- Kalkulator Modal (Draggable) -->
     <div id="modal-kalkulator" class="hidden"
-        style="position: fixed; top: 10%; right: 5%; width: 380px; height: 500px; z-index: 9999; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden; display: flex; flex-direction: column; resize: both;">
+        style="position: fixed; top: 10%; right: 5%; width: 380px; height: 500px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px); z-index: 9999; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden; display: flex; flex-direction: column; resize: both;">
         <div id="kalkulator-header"
             style="background: var(--primary); color: white; padding: 10px 15px; cursor: move; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
             <span><i class="fa-solid fa-calculator"></i> Kalkulator</span>
