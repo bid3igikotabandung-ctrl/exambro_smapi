@@ -1062,6 +1062,36 @@
         // Shim google.script.run agar semua panggilan backend berjalan lewat fetch() ke Apps Script
         (function () {
             if (typeof window.google === 'undefined' || !window.google.script || !window.google.script.run) {
+                const GET_ACTIONS = new Set(['init', 'login', 'checkSession', 'finishExam']);
+
+                const fetchWithTimeout = function (url, options, timeoutMs) {
+                    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                    const timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 25000) : null;
+                    const opts = Object.assign({}, options || {});
+                    if (controller) opts.signal = controller.signal;
+
+                    return fetch(url, opts)
+                        .then(function (res) {
+                            if (timer) clearTimeout(timer);
+                            if (!res.ok) throw new Error('HTTP ' + res.status);
+                            return res.text();
+                        })
+                        .then(function (text) {
+                            try {
+                                return JSON.parse(text);
+                            } catch (e) {
+                                throw new Error('Response server bukan JSON valid (pastikan Code.gs sudah di-deploy New version)');
+                            }
+                        })
+                        .catch(function (err) {
+                            if (timer) clearTimeout(timer);
+                            if (err && err.name === 'AbortError') {
+                                throw new Error('Koneksi timeout (>25 detik). Periksa jaringan atau coba lagi.');
+                            }
+                            throw err;
+                        });
+                };
+
                 const createRunner = (onSuccess, onFailure) => ({
                     withSuccessHandler: function (fn) {
                         return createRunner(fn, onFailure);
@@ -1070,16 +1100,28 @@
                         return createRunner(onSuccess, fn);
                     },
                     apiHandler: function (action, payload) {
-                        fetch(GAS_API_URL, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                            body: JSON.stringify({ action: action, payload: payload || {} }),
-                            redirect: 'follow'
-                        })
-                            .then(function (res) {
-                                if (!res.ok) throw new Error('HTTP ' + res.status);
-                                return res.json();
-                            })
+                        var safePayload = payload || {};
+                        var encodedPayload = encodeURIComponent(JSON.stringify(safePayload));
+                        var useGet = GET_ACTIONS.has(action) && encodedPayload.length <= 1500;
+
+                        var requestPromise = useGet
+                            ? fetchWithTimeout(
+                                GAS_API_URL + '?action=' + encodeURIComponent(action) + '&payload=' + encodedPayload + '&_t=' + Date.now(),
+                                { method: 'GET', redirect: 'follow', cache: 'no-store' },
+                                25000
+                            )
+                            : fetchWithTimeout(
+                                GAS_API_URL,
+                                {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                    body: JSON.stringify({ action: action, payload: safePayload }),
+                                    redirect: 'follow'
+                                },
+                                30000
+                            );
+
+                        requestPromise
                             .then(function (data) {
                                 if (typeof onSuccess === 'function') onSuccess(data);
                             })
@@ -1096,6 +1138,7 @@
                 });
                 window.google = window.google || {};
                 window.google.script = { run: createRunner(null, null) };
+                window._fetchGasJson = fetchWithTimeout;
             }
         })();
 
@@ -2429,11 +2472,14 @@
             if (loadingDesc) loadingDesc.textContent = 'Mohon tunggu sebentar.';
             if (errorBox) errorBox.classList.add('hidden');
 
-            fetch(GAS_API_URL + '?action=init', { redirect: 'follow', cache: 'no-store' })
-                .then(function (res) {
+            var initPromise = typeof window._fetchGasJson === 'function'
+                ? window._fetchGasJson(GAS_API_URL + '?action=init&_t=' + Date.now(), { redirect: 'follow', cache: 'no-store' }, 25000)
+                : fetch(GAS_API_URL + '?action=init&_t=' + Date.now(), { redirect: 'follow', cache: 'no-store' }).then(function (res) {
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     return res.json();
-                })
+                });
+
+            initPromise
                 .then(function (data) {
                     studentsList = Array.isArray(data.studentsData) ? data.studentsData : [];
                     soalList = Array.isArray(data.soalData) ? data.soalData : [];
@@ -2612,7 +2658,8 @@
 
         function onLoginFailure(err) {
             setLoading(false);
-            showError("Gagal menghubungi server. Silakan coba lagi.");
+            var detail = (err && err.message) ? ' (' + err.message + ')' : '';
+            showError("Gagal menghubungi server" + detail + ". Silakan coba lagi.");
         }
 
         function showExamSection(res) {
