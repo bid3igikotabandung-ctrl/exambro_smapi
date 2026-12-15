@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Exambro SMAPi - Portal Ujian</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .loader-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            color: #1f2937;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.25s ease;
+        }
+
+        .loader-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-top-color: #4f46e5;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 14px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .fallback-link {
+            display: none;
+            margin-top: 16px;
+            padding: 10px 18px;
+            background: #4f46e5;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .fallback-link.visible {
+            display: inline-block;
+        }
+
+        #app-frame {
+            display: block;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+        <div>Memuat Portal Ujian...</div>
+        <a id="fallback-link" class="fallback-link"
+            href="https://script.google.com/macros/s/AKfycbyfhj70GK13uWdiBIo6zugjWNcqj3i26T_XqnNH7peWyWbs5DDR0i2LXUCNxkFGzyG6gg/exec"
+            rel="noopener noreferrer">Buka Aplikasi Langsung</a>
+    </div>
+
+    <iframe id="app-frame"
+        src="https://script.google.com/macros/s/AKfycbyfhj70GK13uWdiBIo6zugjWNcqj3i26T_XqnNH7peWyWbs5DDR0i2LXUCNxkFGzyG6gg/exec"
+        title="Exambro SMAPi"
+        allow="fullscreen *; wake-lock *; clipboard-read *; clipboard-write *; camera *; microphone *"
+        allowfullscreen></iframe>
+
+    <script>
+        (function () {
+            const frame = document.getElementById('app-frame');
+            const loader = document.getElementById('loader');
+            const fallback = document.getElementById('fallback-link');
+
+            const fallbackTimer = setTimeout(function () {
+                fallback.classList.add('visible');
+            }, 8000);
+
+            frame.addEventListener('load', function () {
+                clearTimeout(fallbackTimer);
+                loader.classList.add('hidden');
+                setTimeout(function () {
+                    loader.style.display = 'none';
+                }, 300);
+            });
+        })();
+    </script>
+</body>
+
+</html>

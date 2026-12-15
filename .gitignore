@@ -1,0 +1,16 @@
+# Google Apps Script (berisi ID Spreadsheet & logika backend sensitif)
+*.gs
+code.gs
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & Dependencies
+*.log
+node_modules/
+.env
