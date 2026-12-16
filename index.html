@@ -4,6 +4,7 @@
 <head>
     <base target="_top">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>
         CBT Portal
     </title>
@@ -36,10 +37,14 @@
             background-size: cover;
             color: var(--text-color);
             min-height: 100vh;
+            min-height: 100dvh;
             margin: 0;
+            padding: 16px;
+            box-sizing: border-box;
             display: flex;
             justify-content: center;
             align-items: center;
+            overscroll-behavior-y: contain;
         }
 
         .glass-container {
@@ -193,13 +198,15 @@
             margin: 0;
             padding: 0;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
         }
 
         .admin-layout {
             display: flex;
             height: 100vh;
-            width: 100vw;
+            height: 100dvh;
+            width: 100%;
         }
 
         .sidebar {
@@ -441,12 +448,14 @@
 
         .mobile-menu-btn {
             display: none;
+            width: auto;
+            padding: 6px 10px;
             background: none;
             border: none;
             font-size: 1.5rem;
             color: #374151;
             cursor: pointer;
-            margin-right: 15px;
+            margin-right: 12px;
         }
 
         .chart-container {
@@ -593,8 +602,11 @@
         .modal-card {
             background: white;
             border-radius: 10px;
-            width: 90%;
+            width: 92%;
             max-width: 500px;
+            max-height: 90dvh;
+            display: flex;
+            flex-direction: column;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             overflow: hidden;
         }
@@ -605,23 +617,29 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-shrink: 0;
         }
 
         .modal-header h3 {
             margin: 0;
             color: #1F2937;
+            font-size: 1.1rem;
         }
 
         .close-btn {
+            width: auto;
+            padding: 4px 8px;
             background: none;
             border: none;
             font-size: 1.5rem;
+            line-height: 1;
             cursor: pointer;
             color: #9CA3AF;
         }
 
         .modal-body {
             padding: 1.5rem;
+            overflow-y: auto;
         }
 
         .modal-footer {
@@ -630,7 +648,13 @@
             background: #F9FAFB;
             display: flex;
             justify-content: flex-end;
+            flex-wrap: wrap;
             gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .modal-footer button {
+            width: auto;
         }
 
         @media screen {
@@ -774,6 +798,7 @@
            ============================================================== */
         body.exam-active {
             display: block;
+            padding: 0;
             overflow: hidden;
             background: #eef2f6;
         }
@@ -988,6 +1013,43 @@
         }
 
         @media (max-width: 768px) {
+            .topbar {
+                padding: 0.75rem 1rem;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .content-area {
+                padding: 1rem;
+            }
+
+            .dashboard-cards {
+                grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+                gap: 0.9rem;
+            }
+
+            .dash-card {
+                padding: 1rem;
+                gap: 0.85rem;
+            }
+
+            .dash-card .icon {
+                width: 46px;
+                height: 46px;
+                font-size: 1.5rem;
+                flex-shrink: 0;
+            }
+
+            .dash-card .info h2 {
+                font-size: 1.5rem;
+            }
+
+            th,
+            td {
+                padding: 9px 10px;
+                font-size: 0.85rem;
+            }
+
             .exam-topbar {
                 padding: 0.45rem 0.75rem;
                 gap: 8px;
@@ -1040,6 +1102,58 @@
             .exam-finish-btn {
                 width: 100%;
                 padding: 0.6rem 1rem;
+            }
+        }
+
+        @media (max-width: 540px) {
+            body {
+                padding: 10px;
+            }
+
+            .glass-container {
+                padding: 1.5rem 1.25rem;
+                border-radius: 12px;
+            }
+
+            .header {
+                margin-bottom: 1.25rem;
+            }
+
+            .header h1 {
+                font-size: 1.25rem;
+            }
+
+            .exam-topbar {
+                flex-wrap: wrap;
+                padding: 0.45rem 0.65rem;
+                gap: 6px;
+            }
+
+            .exam-brand {
+                flex: 1 1 150px;
+            }
+
+            .exam-controls {
+                gap: 6px;
+            }
+
+            .exam-student-pill {
+                max-width: 105px;
+            }
+
+            .modal-header,
+            .modal-body,
+            .modal-footer {
+                padding: 0.9rem 1rem;
+            }
+
+            #modal-kalkulator {
+                width: calc(100vw - 20px) !important;
+                max-width: 360px !important;
+                height: min(430px, calc(100dvh - 110px)) !important;
+                top: 64px;
+                right: 10px;
+                left: auto;
             }
         }
     </style>
@@ -2382,34 +2496,33 @@
 
     <!-- OVERLAY PELANGGARAN -->
     <div id="cheat-overlay" class="hidden"
-        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(220, 38, 38, 0.95); z-index:9999; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; padding: 2rem; backdrop-filter: blur(5px);">
-        <h1 style="font-size: 3rem; margin-bottom: 0;">⚠️ PERINGATAN!</h1>
-        <h2 style="margin-top: 10px;">PELANGGARAN TERDETEKSI</h2>
-        <p id="cheat-reason-text" style="font-size: 1.2rem; max-width: 600px;">Anda telah terdeteksi keluar dari layar
+        style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(220, 38, 38, 0.95); z-index:9999; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; padding: 1.25rem; box-sizing: border-box; backdrop-filter: blur(5px); overflow-y: auto;">
+        <h1 style="font-size: clamp(1.75rem, 6vw, 3rem); margin-bottom: 0;">⚠️ PERINGATAN!</h1>
+        <h2 style="margin-top: 10px; font-size: clamp(1.15rem, 4vw, 1.5rem);">PELANGGARAN TERDETEKSI</h2>
+        <p id="cheat-reason-text" style="font-size: clamp(0.95rem, 3vw, 1.2rem); max-width: 600px;">Anda telah terdeteksi keluar dari layar
             ujian, membuka tab lain,
             atau menekan kombinasi tombol yang dilarang. Ujian Anda diblokir sementara.</p>
 
-        <div style="margin-top: 2rem; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 8px;">
+        <div style="margin-top: 1.5rem; background: rgba(0,0,0,0.3); padding: 1.25rem; border-radius: 8px; width: 100%; max-width: 340px; box-sizing: border-box;">
             <p style="margin-top: 0;">Masukkan password buka blokir (Minta ke pengawas):</p>
             <input type="text" id="unlock-pwd" placeholder="Password Pengawas" autocomplete="off" autocorrect="off"
                 autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other"
-                style="-webkit-text-security: disc; padding: 0.8rem; font-size: 1rem; border-radius: 4px; border: none; text-align: center; width: 200px;">
+                style="-webkit-text-security: disc; padding: 0.8rem; font-size: 1rem; border-radius: 4px; border: none; text-align: center; width: 100%; max-width: 220px; box-sizing: border-box;">
             <br>
             <button id="btn-resume-exam"
-                style="background: white; color: #DC2626; padding: 0.8rem 2rem; border-radius: 4px; font-weight: bold; font-size: 1rem; cursor: pointer; border: none; margin-top: 1rem;">Buka
+                style="background: white; color: #DC2626; padding: 0.8rem 2rem; border-radius: 4px; font-weight: bold; font-size: 1rem; cursor: pointer; border: none; margin-top: 1rem; width: auto;">Buka
                 Blokir</button>
             <div id="unlock-error" class="hidden" style="color: #FFD700; margin-top: 0.8rem; font-weight: bold;">
                 Password
                 Salah!</div>
         </div>
     </div>
-    </div>
 
     <!-- Overlay Peringatan Waktu -->
     <div id="time-warning-overlay" class="hidden"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white;">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; padding: 1rem; box-sizing: border-box;">
         <div
-            style="background: white; color: #1F2937; padding: 2rem; border-radius: 12px; text-align: center; max-width: 400px; width: 90%;">
+            style="background: white; color: #1F2937; padding: 1.75rem; border-radius: 12px; text-align: center; max-width: 400px; width: 100%; box-sizing: border-box;">
             <i class="fa-solid fa-triangle-exclamation"
                 style="font-size: 4rem; color: #EF4444; margin-bottom: 1rem;"></i>
             <h2 style="margin-top: 0; color: #EF4444;">Peringatan Waktu!</h2>
@@ -2613,6 +2726,7 @@
                             setTimeout(function () {
                                 originalWidth = window.innerWidth;
                                 originalHeight = window.innerHeight;
+                                originalOuterHeight = window.outerHeight || window.innerHeight;
                                 window.isExamInitializing = false;
                             }, 3000);
                         } else {
@@ -2651,6 +2765,7 @@
                 setTimeout(function () {
                     originalWidth = window.innerWidth;
                     originalHeight = window.innerHeight;
+                    originalOuterHeight = window.outerHeight || window.innerHeight;
                     window.isExamInitializing = false;
                 }, 3000);
             } else {
@@ -3089,10 +3204,23 @@
         // === 5. Deteksi resize window (split screen) ===
         let originalWidth = window.innerWidth;
         let originalHeight = window.innerHeight;
+        let originalOuterHeight = window.outerHeight || window.innerHeight;
         window.addEventListener('resize', function () {
             if (!isUjianAktif()) return;
             const newWidth = window.innerWidth;
             const newHeight = window.innerHeight;
+            const newOuterHeight = window.outerHeight || newHeight;
+            const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            const isMobileKeyboard = isTouchDevice
+                && Math.abs(newWidth - originalWidth) < 12
+                && originalOuterHeight > 0
+                && (newOuterHeight / originalOuterHeight) >= 0.92;
+
+            if (isMobileKeyboard) {
+                originalHeight = newHeight;
+                return;
+            }
+
             const widthRatio = newWidth / originalWidth;
             const heightRatio = newHeight / originalHeight;
 
@@ -3102,6 +3230,7 @@
             }
             originalWidth = newWidth;
             originalHeight = newHeight;
+            originalOuterHeight = newOuterHeight;
         });
 
         // === 6. Deteksi perubahan visibility (pindah tab, lock screen) ===
@@ -3171,9 +3300,11 @@
 
         // c. Cegah pull-to-refresh (tarik ke bawah)
         let startY = 0;
-        document.addEventListener('touchstart', function (e) { startY = e.touches[0].clientY; }, { passive: false });
+        document.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches.length > 0) startY = e.touches[0].clientY;
+        }, { passive: true });
         document.addEventListener('touchmove', function (e) {
-            if (!isUjianAktif()) return;
+            if (!isUjianAktif() || !e.touches || e.touches.length === 0) return;
             const currentY = e.touches[0].clientY;
             if (currentY > startY && document.documentElement.scrollTop === 0) {
                 e.preventDefault(); // Cegah refresh
@@ -3204,6 +3335,7 @@
                 // Reset original dimension tracking agar tidak langsung ter-trigger resize lagi
                 originalWidth = window.innerWidth;
                 originalHeight = window.innerHeight;
+                originalOuterHeight = window.outerHeight || window.innerHeight;
 
                 enableStrictLockdown(); // Paksa masuk fullscreen lagi
             } else {
@@ -4197,14 +4329,15 @@
                     justify-content: center;
                     align-items: center;
                     height: 100vh;
+                    height: 100dvh;
                     margin: 0;
-                    padding: 10px;
+                    padding: 6px;
                 }
 
                 .calculator {
                     background: #ffffff;
                     border-radius: 12px;
-                    padding: 20px;
+                    padding: 12px;
                     width: 100%;
                     height: 100%;
                     display: flex;
@@ -4213,11 +4346,11 @@
 
                 .display {
                     width: 100%;
-                    height: 70px;
-                    font-size: 28px;
+                    height: 54px;
+                    font-size: 22px;
                     text-align: right;
-                    margin-bottom: 20px;
-                    padding: 15px;
+                    margin-bottom: 12px;
+                    padding: 10px 12px;
                     border: 1px solid #e5e7eb;
                     border-radius: 8px;
                     background: #f9fafb;
@@ -4229,12 +4362,13 @@
                 .buttons {
                     display: grid;
                     grid-template-columns: repeat(4, 1fr);
-                    gap: 10px;
+                    gap: 7px;
                     flex: 1;
                 }
 
                 button {
-                    font-size: 18px;
+                    font-size: 16px;
+                    min-height: 36px;
                     border: none;
                     border-radius: 8px;
                     background: #f3f4f6;
@@ -4396,10 +4530,10 @@
     <div id="modal-kalkulator" class="hidden"
         style="position: fixed; top: 10%; right: 5%; width: 380px; height: 500px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px); z-index: 9999; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden; display: flex; flex-direction: column; resize: both;">
         <div id="kalkulator-header"
-            style="background: var(--primary); color: white; padding: 10px 15px; cursor: move; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+            style="background: var(--primary); color: white; padding: 10px 14px; cursor: move; touch-action: none; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
             <span><i class="fa-solid fa-calculator"></i> Kalkulator</span>
-            <button onclick="document.getElementById('modal-kalkulator').classList.add('hidden')"
-                style="background: transparent; border: none; color: white; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            <button type="button" onclick="document.getElementById('modal-kalkulator').classList.add('hidden')"
+                style="width: auto; padding: 0 8px; line-height: 1; background: transparent; border: none; color: white; font-size: 1.5rem; cursor: pointer;">&times;</button>
         </div>
         <div style="flex: 1; position: relative;">
             <iframe id="kalkulator-iframe" style="width: 100%; height: 100%; border: none;"></iframe>
@@ -4413,25 +4547,62 @@
         let calcOffsetX = 0;
         let calcOffsetY = 0;
 
-        calcHeader.addEventListener('mousedown', (e) => {
+        function startCalcDrag(clientX, clientY) {
             isDraggingCalc = true;
-            calcOffsetX = e.clientX - calcModal.getBoundingClientRect().left;
-            calcOffsetY = e.clientY - calcModal.getBoundingClientRect().top;
+            const rect = calcModal.getBoundingClientRect();
+            calcOffsetX = clientX - rect.left;
+            calcOffsetY = clientY - rect.top;
+        }
+
+        function moveCalcDrag(clientX, clientY) {
+            if (!isDraggingCalc) return;
+            const maxLeft = Math.max(0, window.innerWidth - calcModal.offsetWidth);
+            const maxTop = Math.max(0, window.innerHeight - calcModal.offsetHeight);
+            const nextLeft = Math.min(Math.max(0, clientX - calcOffsetX), maxLeft);
+            const nextTop = Math.min(Math.max(0, clientY - calcOffsetY), maxTop);
+            calcModal.style.left = nextLeft + 'px';
+            calcModal.style.top = nextTop + 'px';
+            calcModal.style.right = 'auto';
+        }
+
+        function stopCalcDrag() {
+            isDraggingCalc = false;
+            document.removeEventListener('mousemove', calcOnMouseMove);
+            document.removeEventListener('mouseup', calcOnMouseUp);
+            document.removeEventListener('touchmove', calcOnTouchMove);
+            document.removeEventListener('touchend', calcOnTouchEnd);
+        }
+
+        calcHeader.addEventListener('mousedown', (e) => {
+            if (e.target.closest('button')) return;
+            startCalcDrag(e.clientX, e.clientY);
             document.addEventListener('mousemove', calcOnMouseMove);
             document.addEventListener('mouseup', calcOnMouseUp);
         });
 
+        calcHeader.addEventListener('touchstart', (e) => {
+            if (e.target.closest('button') || !e.touches || e.touches.length === 0) return;
+            startCalcDrag(e.touches[0].clientX, e.touches[0].clientY);
+            document.addEventListener('touchmove', calcOnTouchMove, { passive: false });
+            document.addEventListener('touchend', calcOnTouchEnd);
+        }, { passive: true });
+
         function calcOnMouseMove(e) {
-            if (!isDraggingCalc) return;
-            calcModal.style.left = (e.clientX - calcOffsetX) + 'px';
-            calcModal.style.top = (e.clientY - calcOffsetY) + 'px';
-            calcModal.style.right = 'auto';
+            moveCalcDrag(e.clientX, e.clientY);
+        }
+
+        function calcOnTouchMove(e) {
+            if (!isDraggingCalc || !e.touches || e.touches.length === 0) return;
+            e.preventDefault();
+            moveCalcDrag(e.touches[0].clientX, e.touches[0].clientY);
         }
 
         function calcOnMouseUp() {
-            isDraggingCalc = false;
-            document.removeEventListener('mousemove', calcOnMouseMove);
-            document.removeEventListener('mouseup', calcOnMouseUp);
+            stopCalcDrag();
+        }
+
+        function calcOnTouchEnd() {
+            stopCalcDrag();
         }
     </script>
 </body>
