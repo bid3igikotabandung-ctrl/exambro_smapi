@@ -1190,7 +1190,8 @@
             </select>
         </div>
         <div class="input-group">
-            <input type="password" id="admin-password" placeholder="Masukkan Password..."
+            <input type="password" id="admin-password" placeholder="Masukkan Password..." autocomplete="new-password"
+                data-lpignore="true" data-form-type="other"
                 style="text-align: center; font-size: 1.1rem; padding: 1rem; border-radius: 10px; width: 100%; box-sizing: border-box; font-weight: bold; letter-spacing: 2px;">
         </div>
         <button class="btn-primary" onclick="loginAdmin()"
@@ -2233,19 +2234,19 @@
 
         <!-- Halaman Login Tahap 1 & 2 -->
         <div id="login-section" class="hidden">
-            <form id="login-form">
+            <form id="login-form" autocomplete="off">
 
                 <!-- Tahap 1: Identitas -->
                 <div id="login-step-1">
                     <div class="input-group">
                         <label for="kelas">Kelas</label>
-                        <select id="kelas" required>
+                        <select id="kelas" autocomplete="off" required>
                             <option value="">-- Pilih Kelas --</option>
                         </select>
                     </div>
                     <div class="input-group">
                         <label for="nama">Nama Lengkap</label>
-                        <select id="nama" required disabled>
+                        <select id="nama" autocomplete="off" required disabled>
                             <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
                         </select>
                     </div>
@@ -2290,13 +2291,14 @@
                 <div id="login-step-2" class="hidden">
                     <div class="input-group">
                         <label for="mapel">Pilihan Tes</label>
-                        <select id="mapel" required>
+                        <select id="mapel" autocomplete="off" required>
                             <option value="">-- Pilih Pilihan Tes --</option>
                         </select>
                     </div>
                     <div class="input-group">
                         <label for="tokenUjian">Token Ujian (Opsional/Sesuai Arahan)</label>
-                        <input type="text" id="tokenUjian" placeholder="Masukkan Token Ujian..."
+                        <input type="text" id="tokenUjian" placeholder="Masukkan Token Ujian..." autocomplete="off"
+                            autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other"
                             style="padding: 12px; border-radius: 8px; border: 1px solid #D1D5DB; width: 100%; box-sizing: border-box; font-weight: bold; text-align: center; font-size: 1.1rem; text-transform: uppercase;">
                     </div>
 
@@ -2390,7 +2392,7 @@
         <div style="margin-top: 2rem; background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 8px;">
             <p style="margin-top: 0;">Masukkan password buka blokir (Minta ke pengawas):</p>
             <input type="text" id="unlock-pwd" placeholder="Password Pengawas" autocomplete="off" autocorrect="off"
-                autocapitalize="off" spellcheck="false"
+                autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other"
                 style="-webkit-text-security: disc; padding: 0.8rem; font-size: 1rem; border-radius: 4px; border: none; text-align: center; width: 200px;">
             <br>
             <button id="btn-resume-exam"
@@ -2612,7 +2614,7 @@
                                 originalWidth = window.innerWidth;
                                 originalHeight = window.innerHeight;
                                 window.isExamInitializing = false;
-                            }, 2000);
+                            }, 3000);
                         } else {
                             sessionStorage.clear();
                             document.getElementById('login-section').classList.remove('hidden');
@@ -2650,7 +2652,7 @@
                     originalWidth = window.innerWidth;
                     originalHeight = window.innerHeight;
                     window.isExamInitializing = false;
-                }, 2000);
+                }, 3000);
             } else {
                 showError(res.message);
             }
@@ -3061,17 +3063,27 @@
         let blurTimer = null;
         window.addEventListener('blur', function () {
             if (!isUjianAktif()) return;
+            var examFrame = document.getElementById('exam-iframe');
+            var calcFrame = document.getElementById('kalkulator-iframe');
             // Jika yang di-klik adalah iframe form ujian atau kalkulator, maka BUKAN pelanggaran
-            if (document.activeElement === document.getElementById('exam-iframe')) return;
-            if (document.activeElement === document.getElementById('kalkulator-iframe')) return;
+            if (document.activeElement === examFrame || document.activeElement === calcFrame) return;
 
-            // Beri toleransi untuk memastikan bukan karena dialog alert
-            blurTimer = setTimeout(() => {
+            if (blurTimer) clearTimeout(blurTimer);
+
+            // Beri toleransi lebih longgar saat tab masih terlihat (mis. saat menutup popup Save Password / izin browser)
+            var delayMs = document.visibilityState === 'visible' ? 2000 : 200;
+            blurTimer = setTimeout(function () {
+                if (!isUjianAktif()) return;
+                if (document.hasFocus()) return;
+                if (document.activeElement === examFrame || document.activeElement === calcFrame) return;
                 triggerAntiCheat('Kehilangan fokus (Alt+Tab / Beralih aplikasi / Home)');
-            }, 200);
+            }, delayMs);
         });
         window.addEventListener('focus', function () {
-            if (blurTimer) clearTimeout(blurTimer);
+            if (blurTimer) {
+                clearTimeout(blurTimer);
+                blurTimer = null;
+            }
         });
 
         // === 5. Deteksi resize window (split screen) ===
