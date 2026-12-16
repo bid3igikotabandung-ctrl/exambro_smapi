@@ -442,8 +442,104 @@
             }
 
             .mobile-menu-btn {
-                display: block !important;
+                display: none !important;
             }
+
+            .admin-bottom-nav {
+                display: flex !important;
+            }
+
+            .admin-scroll-fabs {
+                display: flex !important;
+            }
+
+            .content-area {
+                padding-bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+            }
+        }
+
+        .admin-bottom-nav {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 998;
+            background: #ffffff;
+            border-top: 1px solid #E5E7EB;
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+            padding: 4px 6px calc(6px + env(safe-area-inset-bottom));
+            justify-content: space-around;
+            align-items: stretch;
+            gap: 4px;
+            box-sizing: border-box;
+        }
+
+        .bottom-nav-item {
+            flex: 1;
+            min-width: 0;
+            width: auto;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            padding: 6px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            color: #6B7280;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.1rem;
+        }
+
+        .bottom-nav-item span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+            background: #EEF2FF;
+        }
+
+        .admin-scroll-fabs {
+            display: none;
+            position: fixed;
+            right: 12px;
+            bottom: calc(74px + env(safe-area-inset-bottom));
+            z-index: 997;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .scroll-fab-btn {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1px solid #E5E7EB;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+        }
+
+        .scroll-fab-btn:active {
+            transform: scale(0.94);
         }
 
         .mobile-menu-btn {
@@ -1333,17 +1429,17 @@
                 </p>
             </div>
             <div class="sidebar-menu">
-                <a class="menu-item active" onclick="switchAdminTab('beranda', this)"><i class="fa-solid fa-home"></i>
+                <a class="menu-item active" data-tab="beranda" onclick="switchAdminTab('beranda', this)"><i class="fa-solid fa-home"></i>
                     Dashboard</a>
-                <a class="menu-item" onclick="switchAdminTab('soal', this)"><i class="fa-solid fa-list-check"></i>
+                <a class="menu-item" data-tab="soal" onclick="switchAdminTab('soal', this)"><i class="fa-solid fa-list-check"></i>
                     Manajemen
                     Soal</a>
-                <a class="menu-item" onclick="switchAdminTab('pantauan', this)"><i class="fa-solid fa-users"></i> Data
+                <a class="menu-item" data-tab="pantauan" onclick="switchAdminTab('pantauan', this)"><i class="fa-solid fa-users"></i> Data
                     Siswa</a>
-                <a class="menu-item" onclick="switchAdminTab('pengawas', this)"><i
+                <a class="menu-item" data-tab="pengawas" onclick="switchAdminTab('pengawas', this)"><i
                         class="fa-solid fa-chalkboard-user"></i> Data
                     Guru</a>
-                <a class="menu-item" onclick="switchAdminTab('pengaturan', this)"><i class="fa-solid fa-gear"></i>
+                <a class="menu-item" data-tab="pengaturan" onclick="switchAdminTab('pengaturan', this)"><i class="fa-solid fa-gear"></i>
                     Pengaturan</a>
             </div>
         </div>
@@ -1700,6 +1796,40 @@
 
             </div>
         </div>
+
+        <!-- Tombol Scroll Cepat Atas & Bawah (Mobile) -->
+        <div class="admin-scroll-fabs" aria-label="Scroll Cepat">
+            <button type="button" class="scroll-fab-btn" onclick="scrollAdminContent('top')" title="Scroll ke Atas" aria-label="Scroll ke Atas">
+                <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <button type="button" class="scroll-fab-btn" onclick="scrollAdminContent('bottom')" title="Scroll ke Bawah" aria-label="Scroll ke Bawah">
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+        </div>
+
+        <!-- Bottom Navigation untuk Smartphone/Tablet -->
+        <nav class="admin-bottom-nav" id="admin-bottom-nav" aria-label="Navigasi Admin Mobile">
+            <button type="button" class="bottom-nav-item active" data-tab="beranda" onclick="switchAdminTab('beranda', this)">
+                <i class="fa-solid fa-home"></i>
+                <span>Dashboard</span>
+            </button>
+            <button type="button" class="bottom-nav-item" data-tab="soal" onclick="switchAdminTab('soal', this)">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Soal</span>
+            </button>
+            <button type="button" class="bottom-nav-item" data-tab="pantauan" onclick="switchAdminTab('pantauan', this)">
+                <i class="fa-solid fa-users"></i>
+                <span>Siswa</span>
+            </button>
+            <button type="button" class="bottom-nav-item" data-tab="pengawas" onclick="switchAdminTab('pengawas', this)">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>Guru</span>
+            </button>
+            <button type="button" class="bottom-nav-item" data-tab="pengaturan" onclick="switchAdminTab('pengaturan', this)">
+                <i class="fa-solid fa-gear"></i>
+                <span>Pengaturan</span>
+            </button>
+        </nav>
     </div>
 
     <script>
@@ -1797,17 +1927,12 @@
                         document.getElementById('admin-dashboard').classList.remove('hidden');
                         document.body.classList.add('admin-mode');
 
-                        // Handle RBAC UI
+                        // Handle RBAC UI (Sidebar + Bottom Nav Mobile)
                         const role = res.role || 'admin';
-                        const menuPengawas = document.querySelector('.sidebar-menu a[onclick*="pengawas"]');
-                        const menuPengaturan = document.querySelector('.sidebar-menu a[onclick*="pengaturan"]');
-                        if (role === 'admin') {
-                            if (menuPengawas) menuPengawas.style.display = 'none';
-                            if (menuPengaturan) menuPengaturan.style.display = 'none';
-                        } else {
-                            if (menuPengawas) menuPengawas.style.display = '';
-                            if (menuPengaturan) menuPengaturan.style.display = '';
-                        }
+                        const menuPengawas = document.querySelectorAll('.sidebar-menu a[data-tab="pengawas"], .admin-bottom-nav button[data-tab="pengawas"]');
+                        const menuPengaturan = document.querySelectorAll('.sidebar-menu a[data-tab="pengaturan"], .admin-bottom-nav button[data-tab="pengaturan"]');
+                        menuPengawas.forEach(function (el) { el.style.display = (role === 'admin') ? 'none' : ''; });
+                        menuPengaturan.forEach(function (el) { el.style.display = (role === 'admin') ? 'none' : ''; });
 
                         allStudents = res.students;
                         applyFilters(currentPage);
@@ -2068,11 +2193,19 @@
             document.getElementById('content-pengawas').classList.add('hidden');
             document.getElementById('content-pengaturan').classList.add('hidden');
 
-            var menus = document.querySelectorAll('.sidebar-menu .menu-item');
-            menus.forEach(m => m.classList.remove('active'));
-            if (element) element.classList.add('active');
+            var allNavItems = document.querySelectorAll('.sidebar-menu .menu-item, .admin-bottom-nav .bottom-nav-item');
+            allNavItems.forEach(function (m) {
+                if (m.getAttribute('data-tab') === tabName) {
+                    m.classList.add('active');
+                } else {
+                    m.classList.remove('active');
+                }
+            });
 
             document.getElementById('content-' + tabName).classList.remove('hidden');
+
+            var mainContent = document.querySelector('#admin-dashboard .main-content');
+            if (mainContent) mainContent.scrollTop = 0;
 
             var titles = {
                 'beranda': 'Dashboard',
@@ -2089,6 +2222,15 @@
 
             // Tutup sidebar di mobile setelah klik menu
             toggleSidebar(true);
+        }
+
+        function scrollAdminContent(direction) {
+            var mainContent = document.querySelector('#admin-dashboard .main-content');
+            if (!mainContent) return;
+            mainContent.scrollTo({
+                top: direction === 'bottom' ? mainContent.scrollHeight : 0,
+                behavior: 'smooth'
+            });
         }
 
         function toggleSidebar(forceClose) {
