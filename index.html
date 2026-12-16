@@ -2555,6 +2555,7 @@
                         <label for="tokenUjian">Token Ujian (Opsional/Sesuai Arahan)</label>
                         <input type="text" id="tokenUjian" placeholder="Masukkan Token Ujian..." autocomplete="off"
                             autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other"
+                            oninput="this.value = this.value.toUpperCase()"
                             style="padding: 12px; border-radius: 8px; border: 1px solid #D1D5DB; width: 100%; box-sizing: border-box; font-weight: bold; text-align: center; font-size: 1.1rem; text-transform: uppercase;">
                     </div>
 
@@ -2823,7 +2824,7 @@
                 var mapel = document.getElementById('mapel').value;
                 var currentToken = sessionStorage.getItem('exam_token') || '';
 
-                var tokenUjian = document.getElementById('tokenUjian') ? document.getElementById('tokenUjian').value.trim() : '';
+                var tokenUjian = document.getElementById('tokenUjian') ? document.getElementById('tokenUjian').value.trim().toUpperCase() : '';
 
                 if (!nama || !kelas) {
                     showError("Silakan lengkapi Nama dan Kelas.");
