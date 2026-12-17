@@ -916,7 +916,7 @@
             flex-direction: column;
         }
 
-        #student-portal.exam-fullscreen-mode > .header {
+        #student-portal.exam-fullscreen-mode>.header {
             display: none !important;
         }
 
@@ -1429,17 +1429,21 @@
                 </p>
             </div>
             <div class="sidebar-menu">
-                <a class="menu-item active" data-tab="beranda" onclick="switchAdminTab('beranda', this)"><i class="fa-solid fa-home"></i>
+                <a class="menu-item active" data-tab="beranda" onclick="switchAdminTab('beranda', this)"><i
+                        class="fa-solid fa-home"></i>
                     Dashboard</a>
-                <a class="menu-item" data-tab="soal" onclick="switchAdminTab('soal', this)"><i class="fa-solid fa-list-check"></i>
+                <a class="menu-item" data-tab="soal" onclick="switchAdminTab('soal', this)"><i
+                        class="fa-solid fa-list-check"></i>
                     Manajemen
                     Soal</a>
-                <a class="menu-item" data-tab="pantauan" onclick="switchAdminTab('pantauan', this)"><i class="fa-solid fa-users"></i> Data
+                <a class="menu-item" data-tab="pantauan" onclick="switchAdminTab('pantauan', this)"><i
+                        class="fa-solid fa-users"></i> Data
                     Siswa</a>
                 <a class="menu-item" data-tab="pengawas" onclick="switchAdminTab('pengawas', this)"><i
                         class="fa-solid fa-chalkboard-user"></i> Data
                     Guru</a>
-                <a class="menu-item" data-tab="pengaturan" onclick="switchAdminTab('pengaturan', this)"><i class="fa-solid fa-gear"></i>
+                <a class="menu-item" data-tab="pengaturan" onclick="switchAdminTab('pengaturan', this)"><i
+                        class="fa-solid fa-gear"></i>
                     Pengaturan</a>
             </div>
         </div>
@@ -1799,17 +1803,20 @@
 
         <!-- Tombol Scroll Cepat Atas & Bawah (Mobile) -->
         <div class="admin-scroll-fabs" aria-label="Scroll Cepat">
-            <button type="button" class="scroll-fab-btn" onclick="scrollAdminContent('top')" title="Scroll ke Atas" aria-label="Scroll ke Atas">
+            <button type="button" class="scroll-fab-btn" onclick="scrollAdminContent('top')" title="Scroll ke Atas"
+                aria-label="Scroll ke Atas">
                 <i class="fa-solid fa-chevron-up"></i>
             </button>
-            <button type="button" class="scroll-fab-btn" onclick="scrollAdminContent('bottom')" title="Scroll ke Bawah" aria-label="Scroll ke Bawah">
+            <button type="button" class="scroll-fab-btn" onclick="scrollAdminContent('bottom')" title="Scroll ke Bawah"
+                aria-label="Scroll ke Bawah">
                 <i class="fa-solid fa-chevron-down"></i>
             </button>
         </div>
 
         <!-- Bottom Navigation untuk Smartphone/Tablet -->
         <nav class="admin-bottom-nav" id="admin-bottom-nav" aria-label="Navigasi Admin Mobile">
-            <button type="button" class="bottom-nav-item active" data-tab="beranda" onclick="switchAdminTab('beranda', this)">
+            <button type="button" class="bottom-nav-item active" data-tab="beranda"
+                onclick="switchAdminTab('beranda', this)">
                 <i class="fa-solid fa-home"></i>
                 <span>Dashboard</span>
             </button>
@@ -1817,15 +1824,18 @@
                 <i class="fa-solid fa-list-check"></i>
                 <span>Soal</span>
             </button>
-            <button type="button" class="bottom-nav-item" data-tab="pantauan" onclick="switchAdminTab('pantauan', this)">
+            <button type="button" class="bottom-nav-item" data-tab="pantauan"
+                onclick="switchAdminTab('pantauan', this)">
                 <i class="fa-solid fa-users"></i>
                 <span>Siswa</span>
             </button>
-            <button type="button" class="bottom-nav-item" data-tab="pengawas" onclick="switchAdminTab('pengawas', this)">
+            <button type="button" class="bottom-nav-item" data-tab="pengawas"
+                onclick="switchAdminTab('pengawas', this)">
                 <i class="fa-solid fa-chalkboard-user"></i>
                 <span>Guru</span>
             </button>
-            <button type="button" class="bottom-nav-item" data-tab="pengaturan" onclick="switchAdminTab('pengaturan', this)">
+            <button type="button" class="bottom-nav-item" data-tab="pengaturan"
+                onclick="switchAdminTab('pengaturan', this)">
                 <i class="fa-solid fa-gear"></i>
                 <span>Pengaturan</span>
             </button>
@@ -1881,7 +1891,52 @@
             loadData();
         }
 
+        let adminAutoRefreshTimer = null;
+        let isSilentRefreshing = false;
+
+        function startAdminAutoRefresh() {
+            if (adminAutoRefreshTimer) clearInterval(adminAutoRefreshTimer);
+            adminAutoRefreshTimer = setInterval(silentRefreshAdminData, 15000);
+        }
+
+        function stopAdminAutoRefresh() {
+            if (adminAutoRefreshTimer) {
+                clearInterval(adminAutoRefreshTimer);
+                adminAutoRefreshTimer = null;
+            }
+            isSilentRefreshing = false;
+        }
+
+        function silentRefreshAdminData() {
+            if (document.hidden || isSilentRefreshing) return;
+            var dashboard = document.getElementById('admin-dashboard');
+            if (!dashboard || dashboard.classList.contains('hidden')) return;
+            var pwd = sessionStorage.getItem('admin_pwd');
+            if (!pwd) return;
+            // Jangan ganggu jika admin sedang membuka modal atau mencentang siswa
+            if (document.querySelector('.modal-overlay:not(.hidden)')) return;
+            if (document.querySelector('.check-student:checked')) return;
+
+            isSilentRefreshing = true;
+            google.script.run
+                .withSuccessHandler(function (res) {
+                    isSilentRefreshing = false;
+                    if (res && res.success) {
+                        allStudents = res.students;
+                        applyFilters(currentPage);
+                        if (res.stats) renderStats(res.stats);
+                        if (res.logs) renderLogs(res.logs);
+                        if (res.gurus) renderGuruTable(res.gurus);
+                    }
+                })
+                .withFailureHandler(function () {
+                    isSilentRefreshing = false;
+                })
+                .apiHandler('getAdminData', { username: sessionStorage.getItem('admin_user'), password: pwd });
+        }
+
         function logoutAdmin() {
+            stopAdminAutoRefresh();
             sessionStorage.removeItem('admin_pwd');
             document.body.classList.remove('admin-mode');
             document.getElementById('admin-dashboard').classList.add('hidden');
@@ -1903,17 +1958,8 @@
             }
 
             google.script.run
-                .withFailureHandler(function (err) {
-                    if (loginBtn) loginBtn.innerText = 'Masuk Dashboard';
-                    if (btn && btn.tagName === 'BUTTON') {
-                        var icon = btn.querySelector('i');
-                        if (icon) icon.classList.remove('fa-spin');
-                        btn.disabled = false;
-                    }
-                    showNotification('Koneksi Gagal', 'Gagal memuat data admin: ' + (err && err.message ? err.message : err), 'error');
-                })
                 .withSuccessHandler(function (res) {
-                    if (loginBtn) loginBtn.innerText = 'Masuk';
+                    if (loginBtn) loginBtn.innerText = 'Masuk Dashboard';
                     if (btn && btn.tagName === 'BUTTON') {
                         var icon = btn.querySelector('i');
                         if (icon) icon.classList.remove('fa-spin');
@@ -1957,20 +2003,23 @@
                         }
                         if (res.gurus) renderGuruTable(res.gurus);
                         if (res.soalList) renderSoalTable(res.soalList);
+                        startAdminAutoRefresh();
                     } else {
                         showNotification('Gagal', res.message, 'error');
                         logoutAdmin();
                     }
                 })
                 .withFailureHandler(function (err) {
-                    if (loginBtn) loginBtn.innerText = 'Masuk';
+                    if (loginBtn) loginBtn.innerText = 'Masuk Dashboard';
                     if (btn && btn.tagName === 'BUTTON') {
                         var icon = btn.querySelector('i');
                         if (icon) icon.classList.remove('fa-spin');
                         btn.disabled = false;
                     }
-                    showNotification('Error', "Gagal memuat: " + err.message, 'error');
-                    logoutAdmin();
+                    showNotification('Error', "Gagal memuat: " + (err && err.message ? err.message : err), 'error');
+                    if (document.getElementById('admin-dashboard').classList.contains('hidden')) {
+                        logoutAdmin();
+                    }
                 })
                 .apiHandler('getAdminData', { username: sessionStorage.getItem('admin_user'), password: pwd });
         }
@@ -2013,44 +2062,56 @@
         </div>
       `;
 
-            // Render Charts
+            // Render Charts (update tanpa kedip saat auto-refresh)
             if (typeof Chart !== 'undefined') {
-                var ctxPie = document.getElementById('pieChart').getContext('2d');
-                if (pieChartInstance) pieChartInstance.destroy();
-                pieChartInstance = new Chart(ctxPie, {
-                    type: 'pie',
-                    data: {
-                        labels: ['Belum Mengerjakan', 'Sedang Mengerjakan', 'Selesai'],
-                        datasets: [{
-                            data: [stats.belum, stats.sedang, stats.selesai],
-                            backgroundColor: ['#9CA3AF', '#F59E0B', '#10B981'],
-                            hoverOffset: 4
-                        }]
-                    },
-                    options: {
-                        maintainAspectRatio: false,
-                        responsive: true
-                    }
-                });
+                var pieData = [stats.belum, stats.sedang, stats.selesai];
+                var pieCanvas = document.getElementById('pieChart');
+                if (pieChartInstance && pieChartInstance.canvas === pieCanvas) {
+                    pieChartInstance.data.datasets[0].data = pieData;
+                    pieChartInstance.update('none');
+                } else if (pieCanvas) {
+                    if (pieChartInstance) pieChartInstance.destroy();
+                    pieChartInstance = new Chart(pieCanvas.getContext('2d'), {
+                        type: 'pie',
+                        data: {
+                            labels: ['Belum Mengerjakan', 'Sedang Mengerjakan', 'Selesai'],
+                            datasets: [{
+                                data: pieData,
+                                backgroundColor: ['#9CA3AF', '#F59E0B', '#10B981'],
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            maintainAspectRatio: false,
+                            responsive: true
+                        }
+                    });
+                }
 
-                var ctxBar = document.getElementById('barChart').getContext('2d');
-                if (barChartInstance) barChartInstance.destroy();
-                barChartInstance = new Chart(ctxBar, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Siswa', 'Guru', 'Mapel', 'Kelas'],
-                        datasets: [{
-                            label: 'Total',
-                            data: [stats.total, stats.guru || 29, stats.mapel || 13, stats.kelas || 7],
-                            backgroundColor: ['#3B82F6', '#EC4899', '#10B981', '#EF4444']
-                        }]
-                    },
-                    options: {
-                        maintainAspectRatio: false,
-                        responsive: true,
-                        scales: { y: { beginAtZero: true } }
-                    }
-                });
+                var barData = [stats.total, stats.guru || 29, stats.mapel || 13, stats.kelas || 7];
+                var barCanvas = document.getElementById('barChart');
+                if (barChartInstance && barChartInstance.canvas === barCanvas) {
+                    barChartInstance.data.datasets[0].data = barData;
+                    barChartInstance.update('none');
+                } else if (barCanvas) {
+                    if (barChartInstance) barChartInstance.destroy();
+                    barChartInstance = new Chart(barCanvas.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: ['Siswa', 'Guru', 'Mapel', 'Kelas'],
+                            datasets: [{
+                                label: 'Total',
+                                data: barData,
+                                backgroundColor: ['#3B82F6', '#EC4899', '#10B981', '#EF4444']
+                            }]
+                        },
+                        options: {
+                            maintainAspectRatio: false,
+                            responsive: true,
+                            scales: { y: { beginAtZero: true } }
+                        }
+                    });
+                }
             }
         }
 
@@ -2484,7 +2545,8 @@
             <p id="loading-desc">Mohon tunggu sebentar.</p>
             <div id="loading-error-box" class="hidden" style="margin-top: 1.25rem;">
                 <p id="loading-error-msg" style="color: #B91C1C; font-size: 0.9rem; margin-bottom: 1rem;"></p>
-                <button type="button" class="btn-primary" onclick="initApp()" style="width: auto; padding: 0.65rem 1.5rem;">Coba Lagi</button>
+                <button type="button" class="btn-primary" onclick="initApp()"
+                    style="width: auto; padding: 0.65rem 1.5rem;">Coba Lagi</button>
             </div>
         </div>
 
@@ -2554,8 +2616,8 @@
                     <div class="input-group">
                         <label for="tokenUjian">Token Ujian (Opsional/Sesuai Arahan)</label>
                         <input type="text" id="tokenUjian" placeholder="Masukkan Token Ujian..." autocomplete="off"
-                            autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other"
-                            oninput="this.value = this.value.toUpperCase()"
+                            autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true"
+                            data-form-type="other" oninput="this.value = this.value.toUpperCase()"
                             style="padding: 12px; border-radius: 8px; border: 1px solid #D1D5DB; width: 100%; box-sizing: border-box; font-weight: bold; text-align: center; font-size: 1.1rem; text-transform: uppercase;">
                     </div>
 
@@ -2612,8 +2674,10 @@
             </main>
 
             <footer class="exam-footer-bar">
-                <p class="exam-footer-note">Pastikan Anda sudah menekan tombol <strong>Kirim (Submit)</strong> pada soal di atas sebelum mengakhiri ujian. Jangan me-refresh halaman.</p>
-                <button id="btn-finish-exam" class="btn-danger exam-finish-btn">Saya Sudah Submit & Selesai Ujian</button>
+                <p class="exam-footer-note">Pastikan Anda sudah menekan tombol <strong>Kirim (Submit)</strong> pada soal
+                    di atas sebelum mengakhiri ujian. Jangan me-refresh halaman.</p>
+                <button id="btn-finish-exam" class="btn-danger exam-finish-btn">Saya Sudah Submit & Selesai
+                    Ujian</button>
             </footer>
         </div>
 
@@ -2642,11 +2706,13 @@
         style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(220, 38, 38, 0.95); z-index:9999; display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; padding: 1.25rem; box-sizing: border-box; backdrop-filter: blur(5px); overflow-y: auto;">
         <h1 style="font-size: clamp(1.75rem, 6vw, 3rem); margin-bottom: 0;">⚠️ PERINGATAN!</h1>
         <h2 style="margin-top: 10px; font-size: clamp(1.15rem, 4vw, 1.5rem);">PELANGGARAN TERDETEKSI</h2>
-        <p id="cheat-reason-text" style="font-size: clamp(0.95rem, 3vw, 1.2rem); max-width: 600px;">Anda telah terdeteksi keluar dari layar
+        <p id="cheat-reason-text" style="font-size: clamp(0.95rem, 3vw, 1.2rem); max-width: 600px;">Anda telah
+            terdeteksi keluar dari layar
             ujian, membuka tab lain,
             atau menekan kombinasi tombol yang dilarang. Ujian Anda diblokir sementara.</p>
 
-        <div style="margin-top: 1.5rem; background: rgba(0,0,0,0.3); padding: 1.25rem; border-radius: 8px; width: 100%; max-width: 340px; box-sizing: border-box;">
+        <div
+            style="margin-top: 1.5rem; background: rgba(0,0,0,0.3); padding: 1.25rem; border-radius: 8px; width: 100%; max-width: 340px; box-sizing: border-box;">
             <p style="margin-top: 0;">Masukkan password buka blokir (Minta ke pengawas):</p>
             <input type="text" id="unlock-pwd" placeholder="Password Pengawas" autocomplete="off" autocorrect="off"
                 autocapitalize="off" spellcheck="false" data-lpignore="true" data-form-type="other"
