@@ -2852,16 +2852,19 @@
         });
 
         function checkSession() {
-            var noPeserta = sessionStorage.getItem('exam_no_peserta');
-            var token = sessionStorage.getItem('exam_token');
+            var noPeserta = sessionStorage.getItem('exam_no_peserta') || '';
+            var token = sessionStorage.getItem('exam_token') || '';
             var mapel = sessionStorage.getItem('exam_mapel');
 
-            if (noPeserta && token) {
+            if (token) {
                 // Cek apakah sesi masih valid di server
                 google.script.run
                     .withSuccessHandler(function (res) {
                         document.getElementById('loading-section').classList.add('hidden');
                         if (res.success) {
+                            if (res.noPeserta) {
+                                sessionStorage.setItem('exam_no_peserta', res.noPeserta);
+                            }
                             window.isExamInitializing = true;
                             showExamSection(res);
                             enableStrictLockdown(); // Aktifkan Proteksi
@@ -2883,7 +2886,7 @@
                         document.getElementById('login-section').classList.remove('hidden');
                         showError("Gagal memeriksa sesi: " + err.message);
                     })
-                    .apiHandler('checkSession', { noPeserta: noPeserta, token: token, mapel: mapel });
+                    .apiHandler('checkSession', { noPeserta: noPeserta || '', token: token, mapel: mapel || '' });
             } else {
                 // Tidak ada sesi lokal, langsung tampilkan form login
                 document.getElementById('loading-section').classList.add('hidden');
@@ -2896,7 +2899,11 @@
             if (res.success) {
                 // Simpan session
                 sessionStorage.setItem('exam_token', res.token);
-                sessionStorage.setItem('exam_no_peserta', res.noPeserta);
+                if (res.noPeserta) {
+                    sessionStorage.setItem('exam_no_peserta', res.noPeserta);
+                } else {
+                    sessionStorage.removeItem('exam_no_peserta');
+                }
                 if (document.getElementById('mapel')) {
                     sessionStorage.setItem('exam_mapel', document.getElementById('mapel').value);
                 }
@@ -3078,8 +3085,8 @@
             if (countdownInterval) clearInterval(countdownInterval); // Hentikan timer
             if (typeof noSleep !== 'undefined') noSleep.disable(); // Matikan anti-sleep
             window.isFinishing = true; // Tandai sedang menyelesaikan agar tidak terdeteksi pelanggaran
-            var noPeserta = sessionStorage.getItem('exam_no_peserta');
-            var token = sessionStorage.getItem('exam_token');
+            var noPeserta = sessionStorage.getItem('exam_no_peserta') || '';
+            var token = sessionStorage.getItem('exam_token') || '';
 
             document.getElementById('btn-finish-exam').innerText = 'Menyelesaikan...';
             document.getElementById('btn-finish-exam').disabled = true;
